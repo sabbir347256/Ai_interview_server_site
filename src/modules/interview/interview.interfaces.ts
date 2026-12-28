@@ -1,4 +1,3 @@
-
 import { Types } from "mongoose";
 
 export enum InterviewLanguage {
@@ -19,9 +18,23 @@ export enum InterviewStatus {
   CANCELLED = "CANCELLED",
 }
 
+export interface IAnswerMetrics {
+  durationSeconds: number;
+  wordsPerMinute: number;
+  fillerCount: number;
+  pauseCount: number;
+  eyeContactPercent: number;
+  expressionScore: number;
+  cameraEnabled: boolean;
+}
+
 export interface IInterviewAnswer {
   question: string;
   answer: string;
+  metrics?: IAnswerMetrics;
+  contentScore?: number;
+  fluencyScore?: number;
+  expressionScore?: number;
   score?: number;
   feedback?: string;
 }
@@ -36,6 +49,9 @@ export interface IInterview {
   answers: IInterviewAnswer[];
   currentQuestionIndex: number;
   status: InterviewStatus;
+  contentScore?: number;
+  fluencyScore?: number;
+  expressionScore?: number;
   finalScore?: number;
   overallFeedback?: string;
   strengths: string[];

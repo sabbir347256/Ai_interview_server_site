@@ -1,34 +1,38 @@
-
 import mongoose, { Schema } from "mongoose";
 import {
+  IAnswerMetrics,
   IInterview,
+  IInterviewAnswer,
   InterviewDifficulty,
   InterviewLanguage,
   InterviewStatus,
 } from "./interview.interfaces";
 
-const answerSchema = new Schema(
+const metricsSchema = new Schema<IAnswerMetrics>(
   {
-    question: {
-      type: String,
-      required: true,
-    },
-    answer: {
-      type: String,
-      required: true,
-    },
-    score: {
-      type: Number,
-      min: 0,
-      max: 100,
-    },
-    feedback: {
-      type: String,
-    },
+    durationSeconds: { type: Number, default: 0, min: 0 },
+    wordsPerMinute: { type: Number, default: 0, min: 0 },
+    fillerCount: { type: Number, default: 0, min: 0 },
+    pauseCount: { type: Number, default: 0, min: 0 },
+    eyeContactPercent: { type: Number, default: 0, min: 0, max: 100 },
+    expressionScore: { type: Number, default: 0, min: 0, max: 100 },
+    cameraEnabled: { type: Boolean, default: false },
   },
+  { _id: false },
+);
+
+const answerSchema = new Schema<IInterviewAnswer>(
   {
-    _id: false,
+    question: { type: String, required: true },
+    answer: { type: String, required: true },
+    metrics: { type: metricsSchema },
+    contentScore: { type: Number, min: 0, max: 100 },
+    fluencyScore: { type: Number, min: 0, max: 100 },
+    expressionScore: { type: Number, min: 0, max: 100 },
+    score: { type: Number, min: 0, max: 100 },
+    feedback: { type: String },
   },
+  { _id: false },
 );
 
 const interviewSchema = new Schema<IInterview>(
@@ -39,12 +43,7 @@ const interviewSchema = new Schema<IInterview>(
       required: true,
       index: true,
     },
-    jobRole: {
-      type: String,
-      required: true,
-      trim: true,
-      maxlength: 100,
-    },
+    jobRole: { type: String, required: true, trim: true, maxlength: 100 },
     language: {
       type: String,
       enum: Object.values(InterviewLanguage),
@@ -55,48 +54,24 @@ const interviewSchema = new Schema<IInterview>(
       enum: Object.values(InterviewDifficulty),
       required: true,
     },
-    totalQuestions: {
-      type: Number,
-      required: true,
-      min: 3,
-      max: 10,
-    },
-    questions: {
-      type: [String],
-      required: true,
-    },
-    answers: {
-      type: [answerSchema],
-      default: [],
-    },
-    currentQuestionIndex: {
-      type: Number,
-      default: 0,
-    },
+    totalQuestions: { type: Number, required: true, min: 3, max: 10 },
+    questions: { type: [String], required: true },
+    answers: { type: [answerSchema], default: [] },
+    currentQuestionIndex: { type: Number, default: 0 },
     status: {
       type: String,
       enum: Object.values(InterviewStatus),
       default: InterviewStatus.IN_PROGRESS,
       index: true,
     },
-    finalScore: {
-      type: Number,
-      min: 0,
-      max: 100,
-    },
+    contentScore: { type: Number, min: 0, max: 100 },
+    fluencyScore: { type: Number, min: 0, max: 100 },
+    expressionScore: { type: Number, min: 0, max: 100 },
+    finalScore: { type: Number, min: 0, max: 100 },
     overallFeedback: String,
-    strengths: {
-      type: [String],
-      default: [],
-    },
-    improvements: {
-      type: [String],
-      default: [],
-    },
-    startedAt: {
-      type: Date,
-      default: Date.now,
-    },
+    strengths: { type: [String], default: [] },
+    improvements: { type: [String], default: [] },
+    startedAt: { type: Date, default: Date.now },
     completedAt: Date,
   },
   {
@@ -105,10 +80,7 @@ const interviewSchema = new Schema<IInterview>(
   },
 );
 
-interviewSchema.index({
-  user: 1,
-  createdAt: -1,
-});
+interviewSchema.index({ user: 1, createdAt: -1 });
 
 const Interview: mongoose.Model<IInterview> =
   (mongoose.models.Interview as mongoose.Model<IInterview>) ||

@@ -31,6 +31,7 @@ const answerSchema = new Schema<IInterviewAnswer>(
     expressionScore: { type: Number, min: 0, max: 100 },
     score: { type: Number, min: 0, max: 100 },
     feedback: { type: String },
+    suggestedAnswer: { type: String },
   },
   { _id: false },
 );

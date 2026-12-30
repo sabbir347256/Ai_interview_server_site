@@ -4,6 +4,7 @@ import { AuthRouter } from "../modules/auth/auth.routes";
 import { interviewRoute } from "../modules/interview/interview.routes";
 import { dashboardRoute } from "../modules/dashboard/dashboard.routes";
 import { insightRoute } from "../modules/insight/insight.routes";
+import { talentRoute } from "../modules/talent/talent.route";
 
 
 
@@ -29,6 +30,10 @@ const moduleRoutes = [
   {
     path: "/insights",
     router: insightRoute,
+  },
+  {
+    path: "/talent",
+    router: talentRoute,
   },
  
   

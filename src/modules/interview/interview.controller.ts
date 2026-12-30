@@ -458,6 +458,7 @@ Instructions:
 - Evaluate deliveryMetrics (wordsPerMinute, fillerCount, pauseCount) as fluencyScore (0-100).
 - Evaluate deliveryMetrics (cameraEnabled, eyeContactPercent, expressionScore) as expressionScore (0-100). If cameraEnabled is false, set expressionScore to 50.
 - Give constructive feedback in ${languageName} covering answer quality, fluency, and camera presence.
+- For each question, provide a concise, high-quality model answer as suggestedAnswer in ${languageName}.
 - Return exactly ${locked.answers.length} items in answers.
 - Return valid JSON only.
 
@@ -468,7 +469,8 @@ Expected JSON:
       "contentScore": 80,
       "fluencyScore": 75,
       "expressionScore": 70,
-      "feedback": "Specific feedback"
+      "feedback": "Specific feedback",
+      "suggestedAnswer": "Concise ideal answer for the question"
     }
   ],
   "overallFeedback": "Overall interview feedback",
@@ -518,6 +520,10 @@ Expected JSON:
             typeof aiItem.feedback === "string"
               ? aiItem.feedback
               : "Evaluated.",
+          suggestedAnswer:
+            typeof aiItem.suggestedAnswer === "string"
+              ? aiItem.suggestedAnswer.trim()
+              : "",
         };
       });
 

@@ -37,6 +37,7 @@ export interface IInterviewAnswer {
   expressionScore?: number;
   score?: number;
   feedback?: string;
+  suggestedAnswer?: string;
 }
 
 export interface IInterview {
